@@ -1,0 +1,165 @@
+├── index.html
+├── style.css
+├── script.js
+├── data.js
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Osho Meditation App</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>🧘 Osho Meditation</h1>
+  <p>Silence • Awareness • Celebration</p>
+</header>
+
+<nav>
+  <button onclick="showSection('photos')">📷 Photos</button>
+  <button onclick="showSection('audio')">🎧 Audio</button>
+  <button onclick="showSection('video')">🎥 Video</button>
+</nav>
+
+<main>
+
+  <!-- PHOTOS -->
+  <section id="photos" class="content">
+    <h2>Osho Photos</h2>
+    <div class="gallery" id="photoGallery"></div>
+  </section>
+
+  <!-- AUDIO -->
+  <section id="audio" class="content hidden">
+    <h2>Audio Discourses</h2>
+    <div id="audioList"></div>
+  </section>
+
+  <!-- VIDEO -->
+  <section id="video" class="content hidden">
+    <h2>Meditation Videos</h2>
+    <div id="videoList"></div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Osho inspired meditation platform</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #020617;
+  color: #e5e7eb;
+  text-align: center;
+}
+
+header {
+  padding: 30px 15px;
+  background: #020617;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  background: #020617;
+  border-top: 1px solid #1e293b;
+  border-bottom: 1px solid #1e293b;
+}
+
+nav button {
+  flex: 1;
+  padding: 12px;
+  background: none;
+  color: #38bdf8;
+  border: none;
+  font-size: 16px;
+}
+
+.content {
+  padding: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+.gallery img {
+  width: 100%;
+  max-width: 300px;
+  margin: 10px;
+  border-radius: 10px;
+}
+
+audio, iframe {
+  width: 100%;
+  max-width: 400px;
+  margin: 15px auto;
+  display: block;
+}
+
+footer {
+  padding: 15px;
+  font-size: 13px;
+  color: #94a3b8;
+}
+// ⚠️ Copyright-safe content hi use karein
+
+const photos = [
+  "https://upload.wikimedia.org/wikipedia/commons/6/6d/Osho_Rajneesh.jpg"
+];
+
+const audios = [
+  {
+    title: "Meditation Music",
+    src: "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+  }
+];
+
+const videos = [
+  {
+    title: "Meditation Video",
+    youtubeId: "6p_yaNFSYao"
+  }
+];
+function showSection(id) {
+  document.querySelectorAll('.content').forEach(sec => {
+    sec.classList.add('hidden');
+  });
+  document.getElementById(id).classList.remove('hidden');
+}
+
+// Load Photos
+const photoGallery = document.getElementById("photoGallery");
+photos.forEach(src => {
+  const img = document.createElement("img");
+  img.src = src;
+  photoGallery.appendChild(img);
+});
+
+// Load Audio
+const audioList = document.getElementById("audioList");
+audios.forEach(a => {
+  const div = document.createElement("div");
+  div.innerHTML = `<p>${a.title}</p><audio controls src="${a.src}"></audio>`;
+  audioList.appendChild(div);
+});
+
+// Load Videos
+const videoList = document.getElementById("videoList");
+videos.forEach(v => {
+  const iframe = document.createElement("iframe");
+  iframe.height = "220";
+  iframe.src = `https://www.youtube.com/embed/${v.youtubeId}`;
+  iframe.allowFullscreen = true;
+  videoList.appendChild(iframe);
+});
+
